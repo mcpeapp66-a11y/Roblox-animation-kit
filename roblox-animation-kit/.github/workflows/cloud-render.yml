@@ -1,0 +1,44 @@
+name: Render Roblox-style short
+on:
+  workflow_dispatch:
+    inputs:
+      output_name:
+        description: Output MP4 filename
+        required: true
+        default: roblox-mystery-short.mp4
+permissions:
+  contents: read
+  actions: write
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install rendering dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng python3 python3-pil
+          npm install
+          npx playwright install --with-deps chromium
+      - name: Validate source
+        run: npm run check
+      - name: Render video
+        env:
+          OUTPUT_NAME: ${{ inputs.output_name }}
+        run: bash tools/render-short.sh "out/$OUTPUT_NAME"
+      - name: Upload MP4 and preview sheet
+        uses: actions/upload-artifact@v4
+        with:
+          name: roblox-short-output
+          path: |
+            out/*.mp4
+            out/*contact-sheet.jpg
+            mix_raw.wav
+          if-no-files-found: error
+          retention-days: 7

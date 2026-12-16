@@ -1,0 +1,10 @@
+node_modules/
+web/lib/three.module.js
+frames/
+work/
+out/
+voice.wav
+mix.wav
+mix_raw.wav
+*.log
+__pycache__/

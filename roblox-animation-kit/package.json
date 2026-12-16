@@ -1,0 +1,9 @@
+{
+  "name": "block-story-short-kit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloud-ready, original block-avatar animation short renderer",
+  "scripts": { "render": "bash tools/render-short.sh", "check": "node --check tools/render.mjs && node --check engine/roblox-main.js && node --check engine/roblox-style.js && node --check engine/roblox-story.js" },
+  "dependencies": { "playwright": "1.56.1", "three": "0.160.0" }
+}
